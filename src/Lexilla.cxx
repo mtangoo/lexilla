@@ -99,6 +99,7 @@ extern const LexerModule lmJSON;
 extern const LexerModule lmJulia;
 extern const LexerModule lmKix;
 extern const LexerModule lmKVIrc;
+extern const LexerModule lmKotlin;
 extern const LexerModule lmLatex;
 extern const LexerModule lmLISP;
 extern const LexerModule lmLiterateHaskell;
@@ -156,6 +157,7 @@ extern const LexerModule lmSQL;
 extern const LexerModule lmSrec;
 extern const LexerModule lmStata;
 extern const LexerModule lmSTTXT;
+extern const LexerModule lmSwift;
 extern const LexerModule lmTACL;
 extern const LexerModule lmTADS3;
 extern const LexerModule lmTAL;
@@ -254,6 +256,7 @@ void AddEachLexer() {
 		&lmJulia,
 		&lmKix,
 		&lmKVIrc,
+		&lmKotlin,
 		&lmLatex,
 		&lmLISP,
 		&lmLiterateHaskell,
@@ -311,6 +314,7 @@ void AddEachLexer() {
 		&lmSrec,
 		&lmStata,
 		&lmSTTXT,
+		&lmSwift,
 		&lmTACL,
 		&lmTADS3,
 		&lmTAL,
