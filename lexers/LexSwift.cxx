@@ -588,6 +588,9 @@ struct FoldLineState {
 };
 
 void FoldSwiftDoc(Sci_PositionU startPos, Sci_Position lengthDoc, int initStyle, WordList *keywordLists[], Accessor &styler) {
+	if (!styler.GetPropertyInt("fold")) {
+		return;
+	}
 	const Sci_PositionU endPos = startPos + lengthDoc;
 	Sci_Position lineCurrent = styler.GetLine(startPos);
 	FoldLineState foldPrev(0);
@@ -700,4 +703,50 @@ void FoldSwiftDoc(Sci_PositionU startPos, Sci_Position lengthDoc, int initStyle,
 
 }
 
-extern const LexerModule lmSwift(SCLEX_SWIFT, ColouriseSwiftDoc, "swift", FoldSwiftDoc);
+const char * const swiftWordListDesc[] = {
+	"Keywords",
+	"Directives",
+	"Attributes",
+	"Classes",
+	"Structs",
+	"Protocols",
+	"Enumerations",
+	nullptr
+};
+
+LexicalClass swiftLexicalClasses[] = {
+	// Lexer SWIFT SCLEX_SWIFT SCE_SWIFT_:
+	0, "SCE_SWIFT_DEFAULT", "default", "White space",
+	1, "SCE_SWIFT_WORD", "keyword", "Keywords",
+	2, "SCE_SWIFT_IDENTIFIER", "identifier", "Identifier",
+	3, "SCE_SWIFT_LABEL", "label", "Label",
+	4, "SCE_SWIFT_CLASS", "entity.name.type.class", "Class name",
+	5, "SCE_SWIFT_STRUCT", "entity.name.type.struct", "Struct name",
+	6, "SCE_SWIFT_PROTOCOL", "entity.name.type.protocol", "Protocol name",
+	7, "SCE_SWIFT_ENUM", "entity.name.type.enum", "Enum name",
+	8, "SCE_SWIFT_FUNCTION", "entity.name.function", "Function name",
+	9, "SCE_SWIFT_FUNCTION_DEFINITION", "entity.name.function", "Function definition name",
+	10, "SCE_SWIFT_NUMBER", "literal numeric", "Number",
+	11, "SCE_SWIFT_OPERATOR", "operator", "Operator",
+	12, "SCE_SWIFT_OPERATOR2", "operator", "Secondary operator",
+	13, "SCE_SWIFT_OPERATOR_PF", "operator", "Postfix operator",
+	14, "SCE_SWIFT_STRING", "literal string", "String",
+	15, "SCE_SWIFT_TRIPLE_STRING", "literal string multiline", "Multiline string",
+	16, "SCE_SWIFT_STRING_ED", "literal string escapesequence", "String interpolation delimiter",
+	17, "SCE_SWIFT_TRIPLE_STRING_ED", "literal string escapesequence", "Multiline string interpolation delimiter",
+	18, "SCE_SWIFT_REGEX", "literal regex", "Regular expression literal",
+	19, "SCE_SWIFT_REGEX_ED", "literal string escapesequence", "Regex interpolation delimiter",
+	20, "SCE_SWIFT_ESCAPECHAR", "literal string escapesequence", "Escape sequence",
+	21, "SCE_SWIFT_COMMENTBLOCK", "comment", "Block comment",
+	22, "SCE_SWIFT_COMMENTBLOCKDOC", "comment documentation", "Doc block comment",
+	23, "SCE_SWIFT_COMMENTLINE", "comment line", "Line comment",
+	24, "SCE_SWIFT_COMMENTLINEDOC", "comment line documentation", "Doc line comment",
+	25, "SCE_SWIFT_ATTRIBUTE", "meta.attribute", "Attribute",
+	26, "SCE_SWIFT_DIRECTIVE", "keyword.control", "Directive",
+	27, "SCE_SWIFT_MACRO", "meta.macro", "Macro",
+	28, "SCE_SWIFT_VARIABLE", "variable.other.readwrite", "Variable",
+	29, "SCE_SWIFT_TASKMARKER", "comment taskmarker", "Task marker",
+};
+
+extern const LexerModule lmSwift(SCLEX_SWIFT, ColouriseSwiftDoc, "swift", FoldSwiftDoc,
+                                 swiftWordListDesc, swiftLexicalClasses, Sci::size(swiftLexicalClasses));
