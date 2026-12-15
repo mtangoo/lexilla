@@ -490,4 +490,25 @@ static const char *const tomlWordListDesc[] = {
 	0
 };
 
-extern const LexerModule lmTOML(SCLEX_TOML, ColouriseTOMLDoc, "toml", FoldTOMLDoc, tomlWordListDesc);
+LexicalClass tomlLexicalClasses[] = {
+	// Lexer TOML SCLEX_TOML SCE_TOML_:
+	0, "SCE_TOML_DEFAULT", "default", "White space",
+	1, "SCE_TOML_COMMENT", "comment line", "Comment",
+	2, "SCE_TOML_IDENTIFIER", "identifier", "Identifier",
+	3, "SCE_TOML_KEYWORD", "keyword", "Keyword",
+	4, "SCE_TOML_NUMBER", "literal numeric", "Number",
+	5, "SCE_TOML_TABLE", "entity.name.section", "Table header",
+	6, "SCE_TOML_KEY", "key", "Key",
+	7, "SCE_TOML_ERROR", "error", "Error",
+	8, "SCE_TOML_OPERATOR", "operator", "Operator",
+	9, "SCE_TOML_STRING_SQ", "literal string", "Single quoted string",
+	10, "SCE_TOML_STRING_DQ", "literal string", "Double quoted string",
+	11, "SCE_TOML_TRIPLE_STRING_SQ", "literal string multiline", "Single quoted multiline string",
+	12, "SCE_TOML_TRIPLE_STRING_DQ", "literal string multiline", "Double quoted multiline string",
+	13, "SCE_TOML_ESCAPECHAR", "literal string escapesequence", "Escape sequence",
+	14, "SCE_TOML_DATETIME", "constant.language.datetime", "Date/time",
+	15, "SCE_TOML_STRINGEOL", "error literal string", "End of line where string is not closed",
+};
+
+extern const LexerModule lmTOML(SCLEX_TOML, ColouriseTOMLDoc, "toml", FoldTOMLDoc, tomlWordListDesc,
+                                tomlLexicalClasses, Sci::size(tomlLexicalClasses));
