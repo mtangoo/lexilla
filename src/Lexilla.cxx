@@ -88,6 +88,7 @@ extern const LexerModule lmFreeBasic;
 extern const LexerModule lmFSharp;
 extern const LexerModule lmGAP;
 extern const LexerModule lmGDScript;
+extern const LexerModule lmGroovy;
 extern const LexerModule lmGui4Cli;
 extern const LexerModule lmHaskell;
 extern const LexerModule lmHollywood;
@@ -246,6 +247,7 @@ void AddEachLexer() {
 		&lmFSharp,
 		&lmGAP,
 		&lmGDScript,
+		&lmGroovy,
 		&lmGui4Cli,
 		&lmHaskell,
 		&lmHollywood,
