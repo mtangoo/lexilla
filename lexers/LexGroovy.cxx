@@ -1137,9 +1137,9 @@ LexicalClass groovyLexicalClasses[] = {
 	29, "SCE_GROOVY_TRAIT", "entity.name.type.trait", "Trait name",
 	30, "SCE_GROOVY_ENUM", "entity.name.type.enum", "Enum name",
 	31, "SCE_GROOVY_CONSTANT", "constant.language", "Constant",
-	40, "SCE_GROOVY_FUNCTION", "entity.name.function", "Function name",
-	41, "SCE_GROOVY_FUNCTION_DEFINITION", "entity.name.function", "Function definition name",
-	42, "SCE_GROOVY_LABEL", "label", "Label",
+	32, "SCE_GROOVY_FUNCTION", "entity.name.function", "Function name",
+	33, "SCE_GROOVY_FUNCTION_DEFINITION", "entity.name.function", "Function definition name",
+	34, "SCE_GROOVY_LABEL", "label", "Label",
 };
 
 extern const LexerModule lmGroovy(SCLEX_GROOVY, ColouriseGroovyDoc, "groovy", FoldGroovyDoc,

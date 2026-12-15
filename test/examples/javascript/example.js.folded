@@ -1,0 +1,36 @@
+ 0 400 400   // JavaScript example
+ 0 400 400   import { readFileSync } from "node:fs";
+ 0 400 400   
+ 0 400 400   /** Doc comment for Calculator. @param {string} name */
+ 2 400 401 + export class Calculator {
+ 0 401 401 |   #secret = 42;
+ 0 401 401 | 
+ 2 401 402 +   constructor(name) {
+ 0 402 402 |     this.name = name;
+ 0 402 401 |   }
+ 0 401 401 | 
+ 0 401 401 |   @deprecated
+ 2 401 402 +   compute(values) {
+ 0 402 402 |     let total = 0;
+ 2 402 403 +     for (const [index, value] of values.entries()) {
+ 0 403 403 |       total += value * index;
+ 0 403 402 |     }
+ 0 402 402 |     return Math.max(total, 0);
+ 0 402 401 |   }
+ 0 401 401 | 
+ 2 401 402 +   get label() {
+ 0 402 402 |     return `calc:${this.name}`;
+ 0 402 401 |   }
+ 0 401 400 | }
+ 0 400 400   
+ 0 400 400   const prices = [1, 2, 3];
+ 0 400 400   const pattern = /[\w]+/g;
+ 0 400 400   const calc = new Calculator("demo");
+ 0 400 400   console.log(`${calc.label} total=${calc.compute(prices)}`);
+ 0 400 400   const text = 'single';
+ 0 400 400   const ratio = .5;
+ 0 400 400   const big = 0xFF;
+ 2 400 401 + labelled: for (const p of prices) {
+ 0 401 401 |   if (p > 1) continue labelled;
+ 0 401 400 | }
+ 0 400   0   

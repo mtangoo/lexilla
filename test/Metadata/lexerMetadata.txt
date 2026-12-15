@@ -1,4 +1,4 @@
-There are 139 lexers.
+There are 143 lexers.
     a68k
     abaqus
     ada
@@ -51,6 +51,7 @@ There are 139 lexers.
     fsharp
     gap
     gdscript
+    groovy
     gui4cli
     haskell
     hollywood
@@ -59,9 +60,11 @@ There are 139 lexers.
     indent
     inno
     json
+    javascript
     julia
     kix
     kvirc
+    kotlin
     latex
     lisp
     literatehaskell
@@ -119,6 +122,7 @@ There are 139 lexers.
     srec
     stata
     fcST
+    swift
     TACL
     tads3
     TAL
@@ -1231,6 +1235,52 @@ Lexer gdscript
          15 SCE_GD_ANNOTATION [annotation] Annotations
          16 SCE_GD_NODEPATH [path] Node path
 
+Lexer groovy
+    Word Lists:
+        Keywords
+        Types
+        Reserved
+        Classes
+        Interfaces
+        Enumerations
+        Constants
+    Styles:
+          0 SCE_GROOVY_DEFAULT [default] White space
+          1 SCE_GROOVY_COMMENTLINE [comment line] Line comment
+          2 SCE_GROOVY_COMMENTLINEDOC [comment line documentation] Doc line comment
+          3 SCE_GROOVY_COMMENTBLOCK [comment] Block comment
+          4 SCE_GROOVY_COMMENTBLOCKDOC [comment documentation] Doc block comment
+          5 SCE_GROOVY_COMMENTTAGAT [comment documentation keyword] Doc comment @tag
+          6 SCE_GROOVY_COMMENTTAGHTML [comment documentation] Doc comment HTML tag
+          7 SCE_GROOVY_TASKMARKER [comment taskmarker] Task marker
+          8 SCE_GROOVY_OPERATOR [operator] Operator
+          9 SCE_GROOVY_OPERATOR2 [operator] Secondary operator
+         10 SCE_GROOVY_OPERATOR_PF [operator] Postfix operator
+         11 SCE_GROOVY_STRING_DQ [literal string] Double quoted string
+         12 SCE_GROOVY_TRIPLE_STRING_DQ [literal string multiline] Triple double quoted string
+         13 SCE_GROOVY_SLASHY_STRING [literal string multiline] Slashy string
+         14 SCE_GROOVY_DOLLAR_SLASHY [literal string multiline] Dollar slashy string
+         15 SCE_GROOVY_STRING_SQ [literal string] Single quoted string
+         16 SCE_GROOVY_TRIPLE_STRING_SQ [literal string multiline] Triple single quoted string
+         17 SCE_GROOVY_ESCAPECHAR [literal string escapesequence] Escape sequence
+         18 SCE_GROOVY_IDENTIFIER [identifier] Identifier
+         19 SCE_GROOVY_ANNOTATION [meta.annotation] Annotation
+         20 SCE_GROOVY_ATTRIBUTE_AT [meta.attribute] Attribute at
+         21 SCE_GROOVY_NUMBER [literal numeric] Number
+         22 SCE_GROOVY_WORD [keyword] Keywords
+         23 SCE_GROOVY_WORD_DEMOTED [identifier] Demoted keyword
+         24 SCE_GROOVY_WORD2 [keyword] Secondary keywords
+         25 SCE_GROOVY_ACTION [entity.name.function] Action/method name
+         26 SCE_GROOVY_PROPERTY [variable.other.member] Property
+         27 SCE_GROOVY_CLASS [entity.name.type.class] Class name
+         28 SCE_GROOVY_INTERFACE [entity.name.type.interface] Interface name
+         29 SCE_GROOVY_TRAIT [entity.name.type.trait] Trait name
+         30 SCE_GROOVY_ENUM [entity.name.type.enum] Enum name
+         31 SCE_GROOVY_CONSTANT [constant.language] Constant
+         32 SCE_GROOVY_FUNCTION [entity.name.function] Function name
+         33 SCE_GROOVY_FUNCTION_DEFINITION [entity.name.function] Function definition name
+         34 SCE_GROOVY_LABEL [label] Label
+
 Lexer gui4cli
     Word Lists:
         Globals
@@ -1475,6 +1525,56 @@ Lexer json
         JSON Keywords
         JSON-LD Keywords
 
+Lexer javascript
+    Word Lists:
+        Keywords
+        Future reserved words
+        Directives
+        Classes
+        Interfaces
+        Enumerations
+        Constants
+        Decorators
+    Styles:
+          0 SCE_JS_DEFAULT [default] White space
+          1 SCE_JS_COMMENTLINE [comment line] Line comment
+          2 SCE_JS_COMMENTLINEDOC [comment line documentation] Doc line comment
+          3 SCE_JS_COMMENTBLOCK [comment] Block comment
+          4 SCE_JS_COMMENTBLOCKDOC [comment documentation] Doc block comment
+          5 SCE_JS_HTMLCOMMENT [comment] HTML comment
+          6 SCE_JS_COMMENTTAGAT [comment documentation keyword] Doc comment @tag
+          7 SCE_JS_COMMENTTAGXML [comment documentation keyword] Doc comment XML tag
+          8 SCE_JS_TASKMARKER [comment taskmarker] Task marker
+          9 SCE_JS_NUMBER [literal numeric] Number
+         10 SCE_JSX_OTHER [default] JSX other
+         11 SCE_JSX_TEXT [default] JSX text
+         12 SCE_JS_TEMPLATELITERAL [literal string multiline] Template literal
+         13 SCE_JS_REGEX [literal regex] Regular expression
+         14 SCE_JS_STRING_SQ [literal string] Single quoted string
+         15 SCE_JS_STRING_DQ [literal string] Double quoted string
+         16 SCE_JSX_STRING_SQ [literal string] JSX single quoted attribute string
+         17 SCE_JSX_STRING_DQ [literal string] JSX double quoted attribute string
+         18 SCE_JS_ESCAPECHAR [literal string escapesequence] Escape sequence
+         19 SCE_JS_OPERATOR_PF [operator] Operator
+         20 SCE_JS_OPERATOR [operator] Operator
+         21 SCE_JS_OPERATOR2 [operator] Secondary operator
+         22 SCE_JS_IDENTIFIER [identifier] Identifier
+         23 SCE_JSX_TAG [tag] JSX tag name
+         24 SCE_JSX_ATTRIBUTE [variable.attribute] JSX attribute
+         25 SCE_JSX_ATTRIBUTE_AT [variable.attribute] JSX attribute
+         26 SCE_JS_DECORATOR [meta.annotation] Decorator
+         27 SCE_JS_FUNCTION_DEFINITION [entity.name.function] Function definition name
+         28 SCE_JS_FUNCTION [entity.name.function] Function name
+         29 SCE_JS_WORD [keyword] Keywords
+         30 SCE_JS_WORD2 [keyword] Secondary keywords
+         31 SCE_JS_DIRECTIVE [keyword.control] Directive
+         32 SCE_JS_CLASS [entity.name.type.class] Class name
+         33 SCE_JS_INTERFACE [entity.name.type.interface] Interface name
+         34 SCE_JS_ENUM [entity.name.type.enum] Enum name
+         35 SCE_JS_CONSTANT [constant.language] Constant
+         36 SCE_JS_KEY [key] Object key
+         37 SCE_JS_LABEL [label] Label
+
 Lexer julia
     Properties:
         bool   fold
@@ -1523,6 +1623,40 @@ Lexer kvirc
     Word Lists:
         primary
         function_keywords
+
+Lexer kotlin
+    Word Lists:
+        Keywords
+        Java classes
+        Classes
+        Java interfaces
+        Interfaces
+        Enumerations
+    Styles:
+          0 SCE_KOTLIN_DEFAULT [default] White space
+          1 SCE_KOTLIN_WORD [keyword] Keywords
+          2 SCE_KOTLIN_IDENTIFIER [identifier] Identifier
+          3 SCE_KOTLIN_LABEL [label] Label
+          4 SCE_KOTLIN_ANNOTATION [meta.annotation] Annotation
+          5 SCE_KOTLIN_CLASS [entity.name.type.class] Class name
+          6 SCE_KOTLIN_INTERFACE [entity.name.type.interface] Interface name
+          7 SCE_KOTLIN_ENUM [entity.name.type.enum] Enum name
+          8 SCE_KOTLIN_FUNCTION [entity.name.function] Function name
+          9 SCE_KOTLIN_FUNCTION_DEFINITION [entity.name.function] Function definition name
+         10 SCE_KOTLIN_NUMBER [literal numeric] Number
+         11 SCE_KOTLIN_OPERATOR [operator] Operator
+         12 SCE_KOTLIN_OPERATOR2 [operator] Secondary operator
+         13 SCE_KOTLIN_STRING [literal string] String
+         14 SCE_KOTLIN_RAWSTRING [literal string multiline raw] Raw string
+         15 SCE_KOTLIN_CHARACTER [literal string character] Character literal
+         16 SCE_KOTLIN_ESCAPECHAR [literal string escapesequence] Escape sequence
+         17 SCE_KOTLIN_COMMENTBLOCK [comment] Block comment
+         18 SCE_KOTLIN_COMMENTBLOCKDOC [comment documentation] Doc block comment
+         19 SCE_KOTLIN_COMMENTDOCWORD [comment documentation keyword] Doc comment word
+         20 SCE_KOTLIN_COMMENTLINE [comment line] Line comment
+         21 SCE_KOTLIN_COMMENTLINEDOC [comment line documentation] Doc line comment
+         22 SCE_KOTLIN_BACKTICKS [identifier] Backtick identifier
+         23 SCE_KOTLIN_TASKMARKER [comment taskmarker] Task marker
 
 Lexer latex
 
@@ -2457,6 +2591,47 @@ Lexer fcST
         Local_Var
         Local_Pragma
 
+Lexer swift
+    Word Lists:
+        Keywords
+        Directives
+        Attributes
+        Classes
+        Structs
+        Protocols
+        Enumerations
+    Styles:
+          0 SCE_SWIFT_DEFAULT [default] White space
+          1 SCE_SWIFT_WORD [keyword] Keywords
+          2 SCE_SWIFT_IDENTIFIER [identifier] Identifier
+          3 SCE_SWIFT_LABEL [label] Label
+          4 SCE_SWIFT_CLASS [entity.name.type.class] Class name
+          5 SCE_SWIFT_STRUCT [entity.name.type.struct] Struct name
+          6 SCE_SWIFT_PROTOCOL [entity.name.type.protocol] Protocol name
+          7 SCE_SWIFT_ENUM [entity.name.type.enum] Enum name
+          8 SCE_SWIFT_FUNCTION [entity.name.function] Function name
+          9 SCE_SWIFT_FUNCTION_DEFINITION [entity.name.function] Function definition name
+         10 SCE_SWIFT_NUMBER [literal numeric] Number
+         11 SCE_SWIFT_OPERATOR [operator] Operator
+         12 SCE_SWIFT_OPERATOR2 [operator] Secondary operator
+         13 SCE_SWIFT_OPERATOR_PF [operator] Postfix operator
+         14 SCE_SWIFT_STRING [literal string] String
+         15 SCE_SWIFT_TRIPLE_STRING [literal string multiline] Multiline string
+         16 SCE_SWIFT_STRING_ED [literal string escapesequence] String interpolation delimiter
+         17 SCE_SWIFT_TRIPLE_STRING_ED [literal string escapesequence] Multiline string interpolation delimiter
+         18 SCE_SWIFT_REGEX [literal regex] Regular expression literal
+         19 SCE_SWIFT_REGEX_ED [literal string escapesequence] Regex interpolation delimiter
+         20 SCE_SWIFT_ESCAPECHAR [literal string escapesequence] Escape sequence
+         21 SCE_SWIFT_COMMENTBLOCK [comment] Block comment
+         22 SCE_SWIFT_COMMENTBLOCKDOC [comment documentation] Doc block comment
+         23 SCE_SWIFT_COMMENTLINE [comment line] Line comment
+         24 SCE_SWIFT_COMMENTLINEDOC [comment line documentation] Doc line comment
+         25 SCE_SWIFT_ATTRIBUTE [meta.attribute] Attribute
+         26 SCE_SWIFT_DIRECTIVE [keyword.control] Directive
+         27 SCE_SWIFT_MACRO [meta.macro] Macro
+         28 SCE_SWIFT_VARIABLE [variable.other.readwrite] Variable
+         29 SCE_SWIFT_TASKMARKER [comment taskmarker] Task marker
+
 Lexer TACL
     Word Lists:
         Builtins
@@ -2507,6 +2682,23 @@ Lexer tex
 Lexer toml
     Word Lists:
         Keywords
+    Styles:
+          0 SCE_TOML_DEFAULT [default] White space
+          1 SCE_TOML_COMMENT [comment line] Comment
+          2 SCE_TOML_IDENTIFIER [identifier] Identifier
+          3 SCE_TOML_KEYWORD [keyword] Keyword
+          4 SCE_TOML_NUMBER [literal numeric] Number
+          5 SCE_TOML_TABLE [entity.name.section] Table header
+          6 SCE_TOML_KEY [key] Key
+          7 SCE_TOML_ERROR [error] Error
+          8 SCE_TOML_OPERATOR [operator] Operator
+          9 SCE_TOML_STRING_SQ [literal string] Single quoted string
+         10 SCE_TOML_STRING_DQ [literal string] Double quoted string
+         11 SCE_TOML_TRIPLE_STRING_SQ [literal string multiline] Single quoted multiline string
+         12 SCE_TOML_TRIPLE_STRING_DQ [literal string multiline] Double quoted multiline string
+         13 SCE_TOML_ESCAPECHAR [literal string escapesequence] Escape sequence
+         14 SCE_TOML_DATETIME [constant.language.datetime] Date/time
+         15 SCE_TOML_STRINGEOL [error literal string] End of line where string is not closed
 
 Lexer troff
     Word Lists:

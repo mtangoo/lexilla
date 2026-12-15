@@ -1,0 +1,45 @@
+ 0 400 400   // Groovy example
+ 0 400 400   package com.example.app
+ 0 400 400   
+ 0 400 400   import groovy.transform.CompileStatic
+ 0 400 400   
+ 2 400 401 + /**
+ 0 401 401 |  * Doc comment for Calculator.
+ 0 401 400 |  */
+ 0 400 400   @CompileStatic
+ 2 400 401 + class Calculator {
+ 0 401 401 |     private String name
+ 0 401 401 |     static final int VERSION = 42
+ 0 401 401 | 
+ 0 401 401 |     @Deprecated
+ 2 401 402 +     int compute(List<Integer> values) {
+ 0 402 402 |         int total = 0
+ 2 402 403 +         values.eachWithIndex { value, index ->
+ 0 403 403 |             total += value * index
+ 0 403 402 |         }
+ 0 402 402 |         return [total, 0].max()
+ 0 402 401 |     }
+ 0 401 401 | 
+ 2 401 402 +     String getLabel() {
+ 0 402 402 |         return "calc:${name}"
+ 0 402 401 |     }
+ 0 401 401 | 
+ 0 401 401 |     def slashy = /pattern \d+/
+ 0 401 401 |     def dollarSlashy = $/dollar ${name} slashy/$
+ 0 401 401 |     def quoted = 'single'
+ 2 401 402 +     def triple = """
+ 0 402 402 |         multi
+ 0 402 402 |         line
+ 0 402 401 |         """
+ 0 401 400 | }
+ 0 400 400   
+ 2 400 401 + trait Greeter {
+ 0 401 401 |     String greet()
+ 0 401 400 | }
+ 0 400 400   
+ 0 400 400   enum Color { RED, GREEN, BLUE }
+ 0 400 400   
+ 0 400 400   def calc = new Calculator(name: 'demo')
+ 0 400 400   def prices = [1, 2, 3]
+ 0 400 400   println "${calc.label} total=${calc.compute(prices)}"
+ 0 400   0   
