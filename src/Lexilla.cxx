@@ -96,6 +96,7 @@ extern const LexerModule lmIHex;
 extern const LexerModule lmIndent;
 extern const LexerModule lmInno;
 extern const LexerModule lmJSON;
+extern const LexerModule lmJavaScript;
 extern const LexerModule lmJulia;
 extern const LexerModule lmKix;
 extern const LexerModule lmKVIrc;
@@ -253,6 +254,7 @@ void AddEachLexer() {
 		&lmIndent,
 		&lmInno,
 		&lmJSON,
+		&lmJavaScript,
 		&lmJulia,
 		&lmKix,
 		&lmKVIrc,
