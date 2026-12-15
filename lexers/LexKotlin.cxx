@@ -562,6 +562,9 @@ struct FoldLineState {
 };
 
 void FoldKotlinDoc(Sci_PositionU startPos, Sci_Position lengthDoc, int initStyle, WordList *keywordLists[], Accessor &styler) {
+	if (!styler.GetPropertyInt("fold")) {
+		return;
+	}
 	const Sci_PositionU endPos = startPos + lengthDoc;
 	Sci_Position lineCurrent = styler.GetLine(startPos);
 	FoldLineState foldPrev(0);
@@ -662,4 +665,43 @@ void FoldKotlinDoc(Sci_PositionU startPos, Sci_Position lengthDoc, int initStyle
 
 }
 
-extern const LexerModule lmKotlin(SCLEX_KOTLIN, ColouriseKotlinDoc, "kotlin", FoldKotlinDoc);
+const char * const kotlinWordListDesc[] = {
+	"Keywords",
+	"Java classes",
+	"Classes",
+	"Java interfaces",
+	"Interfaces",
+	"Enumerations",
+	nullptr
+};
+
+LexicalClass kotlinLexicalClasses[] = {
+	// Lexer KOTLIN SCLEX_KOTLIN SCE_KOTLIN_:
+	0, "SCE_KOTLIN_DEFAULT", "default", "White space",
+	1, "SCE_KOTLIN_WORD", "keyword", "Keywords",
+	2, "SCE_KOTLIN_IDENTIFIER", "identifier", "Identifier",
+	3, "SCE_KOTLIN_LABEL", "label", "Label",
+	4, "SCE_KOTLIN_ANNOTATION", "meta.annotation", "Annotation",
+	5, "SCE_KOTLIN_CLASS", "entity.name.type.class", "Class name",
+	6, "SCE_KOTLIN_INTERFACE", "entity.name.type.interface", "Interface name",
+	7, "SCE_KOTLIN_ENUM", "entity.name.type.enum", "Enum name",
+	8, "SCE_KOTLIN_FUNCTION", "entity.name.function", "Function name",
+	9, "SCE_KOTLIN_FUNCTION_DEFINITION", "entity.name.function", "Function definition name",
+	10, "SCE_KOTLIN_NUMBER", "literal numeric", "Number",
+	11, "SCE_KOTLIN_OPERATOR", "operator", "Operator",
+	12, "SCE_KOTLIN_OPERATOR2", "operator", "Secondary operator",
+	13, "SCE_KOTLIN_STRING", "literal string", "String",
+	14, "SCE_KOTLIN_RAWSTRING", "literal string multiline raw", "Raw string",
+	15, "SCE_KOTLIN_CHARACTER", "literal string character", "Character literal",
+	16, "SCE_KOTLIN_ESCAPECHAR", "literal string escapesequence", "Escape sequence",
+	17, "SCE_KOTLIN_COMMENTBLOCK", "comment", "Block comment",
+	18, "SCE_KOTLIN_COMMENTBLOCKDOC", "comment documentation", "Doc block comment",
+	19, "SCE_KOTLIN_COMMENTDOCWORD", "comment documentation keyword", "Doc comment word",
+	20, "SCE_KOTLIN_COMMENTLINE", "comment line", "Line comment",
+	21, "SCE_KOTLIN_COMMENTLINEDOC", "comment line documentation", "Doc line comment",
+	22, "SCE_KOTLIN_BACKTICKS", "identifier", "Backtick identifier",
+	23, "SCE_KOTLIN_TASKMARKER", "comment taskmarker", "Task marker",
+};
+
+extern const LexerModule lmKotlin(SCLEX_KOTLIN, ColouriseKotlinDoc, "kotlin", FoldKotlinDoc,
+                                  kotlinWordListDesc, kotlinLexicalClasses, Sci::size(kotlinLexicalClasses));
